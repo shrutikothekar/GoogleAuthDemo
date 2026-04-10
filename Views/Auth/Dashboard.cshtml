@@ -1,0 +1,75 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .container {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        width: 400px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    .title {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .info {
+        margin: 10px 0;
+        font-size: 14px;
+    }
+
+    .token-box {
+        background: #f4f4f4;
+        padding: 10px;
+        border-radius: 6px;
+        word-break: break-all;
+        font-size: 12px;
+        margin-top: 15px;
+    }
+
+    .btn {
+        margin-top: 15px;
+        padding: 10px;
+        background: #667eea;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+    }
+</style>
+
+<div class="container">
+    <div class="card">
+        <div class="title">Welcome 🎉</div>
+
+        <div class="info"><strong>Name:</strong> @ViewBag.Name</div>
+        <div class="info"><strong>Email:</strong> @ViewBag.Email</div>
+
+        <div class="token-box">
+            <strong>JWT Token:</strong><br />
+            @ViewBag.Token
+        </div>
+
+        <a href="/Auth/Logout" class="btn">Logout</a>
+    </div>
+</div>
