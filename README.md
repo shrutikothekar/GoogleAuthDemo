@@ -56,4 +56,273 @@ Claims-based Identity <br> <br>
 🏁 Summary <br>
 Google OAuth handles user login, and JWT secures API access — together forming a modern, secure authentication system.
  <br> <br>
- 
+
+
+ # 🚀 GoogleAuthDemo - Docker Setup Guide (.NET 8 MVC)
+
+---
+
+## 📌 Overview
+
+This project demonstrates how to:
+
+* Containerize a **.NET 8 MVC Application**
+* Run it using **Docker**
+* Fix common issues (Ports, OAuth, Linux/Windows mismatch)
+* Configure **Google OAuth inside Docker**
+
+---
+
+## 🧠 What We Achieved
+
+✅ Built Docker image
+✅ Ran container successfully
+✅ Fixed port mapping issues
+✅ Fixed Linux vs Windows container issue
+✅ Fixed Google OAuth redirect issue
+
+---
+
+# 🛠️ Step-by-Step Implementation
+
+---
+
+## 🔹 Step 1: Create Dockerfile
+
+```dockerfile
+# Base runtime
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
+WORKDIR /app
+EXPOSE 8080
+
+# Build stage
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+COPY ["GoogleAuthDemo.csproj", "."]
+RUN dotnet restore "./GoogleAuthDemo.csproj"
+COPY . .
+RUN dotnet build "GoogleAuthDemo.csproj" -c Release -o /app/build
+
+# Publish stage
+FROM build AS publish
+RUN dotnet publish "GoogleAuthDemo.csproj" -c Release -o /app/publish /p:UseAppHost=false
+
+# Final stage
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+ENTRYPOINT ["dotnet", "GoogleAuthDemo.dll"]
+```
+
+---
+
+## 🔹 Step 2: Build Docker Image
+
+```bash
+docker build -t googleauth-app .
+```
+
+---
+
+## 🔹 Step 3: Run Docker Container
+
+```bash
+docker run -d -p 5000:8080 googleauth-app
+```
+
+👉 Open in browser:
+**http://localhost:5000**
+
+---
+
+## 🔹 Step 4: Verify Running Container
+
+```bash
+docker ps
+```
+
+---
+
+## 🔹 Step 5: Stop & Remove Container
+
+```bash
+docker stop <container_id>
+docker rm <container_id>
+```
+
+Example:
+
+```bash
+docker stop 76bfdd55a733
+docker rm 76bfdd55a733
+```
+
+---
+
+# ⚠️ Issues Faced & Solutions
+
+---
+
+## ❌ Issue 1: Linux vs Windows Container
+
+**Error:**
+
+```
+InvalidBaseImagePlatform
+```
+
+**Cause:** Used Windows image (`nanoserver`)
+
+**Fix:**
+
+```dockerfile
+mcr.microsoft.com/dotnet/aspnet:8.0
+mcr.microsoft.com/dotnet/sdk:8.0
+```
+
+---
+
+## ❌ Issue 2: Missing Stage Name
+
+**Error:**
+
+```
+pull access denied for base
+```
+
+**Cause:**
+
+```dockerfile
+FROM base
+```
+
+**Fix:**
+
+```dockerfile
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
+```
+
+---
+
+## ❌ Issue 3: Port Already Allocated
+
+**Error:**
+
+```
+port is already allocated
+```
+
+**Fix:**
+
+```bash
+docker stop <container_id>
+docker rm <container_id>
+```
+
+---
+
+## ❌ Issue 4: App Not Opening
+
+**Error:**
+
+```
+ERR_EMPTY_RESPONSE
+```
+
+**Cause:** Port mismatch
+
+**Fix:**
+
+```bash
+docker run -d -p 5000:8080 googleauth-app
+```
+
+---
+
+## ❌ Issue 5: OAuth Error
+
+**Error:**
+
+```
+redirect_uri_mismatch
+```
+
+**Cause:** URL mismatch
+
+---
+
+### ✅ Fix in Google Cloud Console
+
+**Authorized JavaScript origins:**
+
+```
+http://localhost:5000
+```
+
+**Authorized redirect URIs:**
+
+```
+http://localhost:5000/signin-google
+```
+
+---
+
+# 🧠 Key Concepts
+
+---
+
+## 🔹 Docker Basics
+
+* **Image** → Packaged app
+* **Container** → Running app
+* **Port Mapping** → Host → Container
+
+---
+
+## 🔹 Important Commands
+
+```bash
+docker build -t <image> .
+docker run -d -p host:container <image>
+docker ps
+docker ps -a
+docker stop <id>
+docker rm <id>
+docker logs <id>
+```
+
+---
+
+## 🔹 .NET + Docker
+
+* Default port = **8080**
+* Must map ports correctly
+* Uses multi-stage build
+
+---
+
+# 🎯 Final Result
+
+✅ App running in Docker
+✅ Accessible via browser
+✅ Google OAuth working
+✅ Production-ready setup
+
+---
+
+# 🚀 Conclusion
+
+Docker helps to:
+
+* Run apps anywhere
+* Avoid environment issues
+* Standardize deployments
+
+---
+
+# 💡 One-Line Summary
+
+> Docker = Run your app anywhere without issues
+
+---
+
