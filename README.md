@@ -267,18 +267,6 @@ http://localhost:5000/signin-google
 
 ---
 
-# 🧠 Key Concepts
-
----
-
-## 🔹 Docker Basics
-
-* **Image** → Packaged app
-* **Container** → Running app
-* **Port Mapping** → Host → Container
-
----
-
 ## 🔹 Important Commands
 
 ```bash
@@ -293,36 +281,149 @@ docker logs <id>
 
 ---
 
-## 🔹 .NET + Docker
-
-* Default port = **8080**
-* Must map ports correctly
-* Uses multi-stage build
-
----
-
-# 🎯 Final Result
-
-✅ App running in Docker
-✅ Accessible via browser
-✅ Google OAuth working
-✅ Production-ready setup
-
----
-
-# 🚀 Conclusion
-
-Docker helps to:
-
-* Run apps anywhere
-* Avoid environment issues
-* Standardize deployments
-
----
-
 # 💡 One-Line Summary
 
 > Docker = Run your app anywhere without issues
 
 ---
 
+# 🌍 Exposing Application to Public URL (Free using Ngrok)
+
+---
+
+## 📌 Overview
+
+If you want to make your local Docker application accessible **publicly over the internet (without domain or cloud hosting)**, you can use **Ngrok**.
+
+---
+
+## 🚀 Steps to Run Application on Public URL
+
+---
+
+### 🔹 Step 1: Install Ngrok
+
+Download Ngrok from the official website:
+
+👉 https://ngrok.com/download
+
+---
+
+### 🔹 Step 2: Create Ngrok Account
+
+* Sign up/login here:
+  👉 https://dashboard.ngrok.com/signup
+
+* Get your **Auth Token** from:
+  👉 https://dashboard.ngrok.com/get-started/your-authtoken
+
+---
+
+### 🔹 Step 3: Configure Ngrok
+
+Open terminal in your project folder and run:
+
+```bash id="o1q8lm"
+ngrok config add-authtoken YOUR_TOKEN_HERE
+```
+
+---
+
+### 🔹 Step 4: Start Ngrok Tunnel
+
+Make sure your Docker app is running on port **5000**, then run:
+
+```bash id="4y3u1r"
+ngrok http 5000
+```
+
+---
+
+### 🔹 Step 5: Get Public URL
+
+Ngrok will generate a public URL like:
+
+```text id="l3qk2x"
+https://your-random-url.ngrok-free.dev
+```
+
+👉 Example:
+
+```text id="c3rmnh"
+https://thwarting-shadily-subtype.ngrok-free.dev
+```
+
+Now your application is accessible publicly 🌍
+
+---
+
+## ⚠️ Important (OAuth Fix)
+
+If your application uses Google OAuth, you must update the redirect URL.
+
+---
+
+### 🔹 Go to Google Cloud Console
+
+👉 https://console.cloud.google.com/apis/credentials
+
+---
+
+### 🔹 Update OAuth 2.0 Client
+
+Navigate to:
+
+```text id="zvjq7k"
+Google Cloud → APIs & Services → Credentials → OAuth 2.0 Client IDs → Your App
+```
+
+---
+
+### 🔹 Add the following
+
+#### ✅ Authorized JavaScript origins
+
+```text id="y6ldxt"
+https://your-random-url.ngrok-free.dev
+```
+
+#### ✅ Authorized redirect URIs
+
+```text id="dr4s0r"
+https://your-random-url.ngrok-free.dev/signin-google
+```
+
+---
+
+## ⚠️ Notes
+
+* Use **HTTPS URL only** (provided by Ngrok)
+* No trailing `/`
+* URL must match exactly
+* Every time Ngrok restarts → URL changes
+
+---
+
+## 🧠 Key Concept
+
+```text id="d7n9bi"
+Local App → Docker → Ngrok → Public Internet 🌍
+```
+
+---
+
+## 🎯 Conclusion
+
+Ngrok allows you to:
+
+* Expose local apps to the internet
+* Share your application without deployment
+* Test OAuth and external integrations easily
+
+---
+
+## 💡 One-Line Summary
+
+> Ngrok helps you make your local Docker application publicly accessible without any cloud or domain setup.
+
+---
